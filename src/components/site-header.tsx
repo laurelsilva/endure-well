@@ -1,0 +1,93 @@
+import Link from "next/link";
+import { MenuIcon } from "lucide-react";
+
+import { contactLink, navGroups } from "@/lib/nav";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+
+export function SiteHeader() {
+  return (
+    <header className="border-b">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        <Link href="/" className="text-lg font-semibold tracking-tight">
+          EndureWell
+        </Link>
+
+        <nav className="hidden items-center gap-1 lg:flex">
+          {navGroups.map((group) => (
+            <DropdownMenu key={group.title}>
+              <DropdownMenuTrigger
+                render={<Button variant="ghost" size="sm" />}
+              >
+                {group.title}
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-72">
+                {group.links.map((link) => (
+                  <DropdownMenuItem
+                    key={link.href}
+                    render={<Link href={link.href} />}
+                  >
+                    {link.title}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ))}
+          <Button variant="ghost" size="sm" render={<Link href={contactLink.href} />}>
+            {contactLink.title}
+          </Button>
+        </nav>
+
+        <Sheet>
+          <SheetTrigger
+            render={<Button variant="ghost" size="icon" className="lg:hidden" />}
+          >
+            <MenuIcon />
+            <span className="sr-only">Open menu</span>
+          </SheetTrigger>
+          <SheetContent side="right">
+            <SheetHeader>
+              <SheetTitle>EndureWell</SheetTitle>
+            </SheetHeader>
+            <nav className="flex flex-col gap-4 px-4 pb-6">
+              {navGroups.map((group) => (
+                <div key={group.title} className="flex flex-col gap-2">
+                  <p className="text-sm font-medium text-muted-foreground">
+                    {group.title}
+                  </p>
+                  {group.links.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className="text-sm hover:underline"
+                    >
+                      {link.title}
+                    </Link>
+                  ))}
+                </div>
+              ))}
+              <Link
+                href={contactLink.href}
+                className="text-sm font-medium hover:underline"
+              >
+                {contactLink.title}
+              </Link>
+            </nav>
+          </SheetContent>
+        </Sheet>
+      </div>
+    </header>
+  );
+}
