@@ -129,7 +129,7 @@ export default function PsychotherapyFaqsPage() {
         </Accordion>
       </section>
       <div>
-        <Button render={<Link href="/contact" />}>
+        <Button nativeButton={false} render={<Link href="/contact" />}>
           Ready to get started? Click here to schedule a discovery call!
         </Button>
       </div>

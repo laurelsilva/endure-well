@@ -82,6 +82,7 @@ export default function PartnersPage() {
                 {partner.description}
               </CardDescription>
               <Button
+                nativeButton={false}
                 variant="outline"
                 render={
                   <a

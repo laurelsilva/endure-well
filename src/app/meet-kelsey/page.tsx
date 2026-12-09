@@ -81,7 +81,7 @@ export default function MeetKelseyPage() {
           </p>
         </div>
         <div>
-          <Button render={<Link href="/contact" />}>Schedule a discovery call</Button>
+          <Button nativeButton={false} render={<Link href="/contact" />}>Schedule a discovery call</Button>
         </div>
       </section>
 

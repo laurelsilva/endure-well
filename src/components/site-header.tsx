@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import {
   Sheet,
+  SheetClose,
   SheetContent,
   SheetHeader,
   SheetTitle,
@@ -25,7 +26,7 @@ export function SiteHeader() {
           EndureWell
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
           {navGroups.map((group) => (
             <DropdownMenu key={group.title}>
               <DropdownMenuTrigger
@@ -45,45 +46,48 @@ export function SiteHeader() {
               </DropdownMenuContent>
             </DropdownMenu>
           ))}
-          <Button variant="ghost" size="sm" render={<Link href={contactLink.href} />}>
+          <Button nativeButton={false} variant="ghost" size="sm" render={<Link href={contactLink.href} />}>
             {contactLink.title}
           </Button>
         </nav>
 
         <Sheet>
           <SheetTrigger
+            aria-label="Open menu"
             render={<Button variant="ghost" size="icon" className="lg:hidden" />}
           >
-            <MenuIcon />
+            <MenuIcon aria-hidden="true" />
             <span className="sr-only">Open menu</span>
           </SheetTrigger>
-          <SheetContent side="right">
+          <SheetContent side="right" className="overflow-y-auto overscroll-contain">
             <SheetHeader>
               <SheetTitle>EndureWell</SheetTitle>
             </SheetHeader>
-            <nav className="flex flex-col gap-4 px-4 pb-6">
+            <nav aria-label="Primary" className="flex flex-col gap-4 px-4 pb-6">
               {navGroups.map((group) => (
                 <div key={group.title} className="flex flex-col gap-2">
                   <p className="text-sm font-medium text-muted-foreground">
                     {group.title}
                   </p>
                   {group.links.map((link) => (
-                    <Link
+                    <SheetClose
                       key={link.href}
-                      href={link.href}
+                      nativeButton={false}
+                      render={<Link href={link.href} />}
                       className="text-sm hover:underline"
                     >
                       {link.title}
-                    </Link>
+                    </SheetClose>
                   ))}
                 </div>
               ))}
-              <Link
-                href={contactLink.href}
+              <SheetClose
+                nativeButton={false}
+                render={<Link href={contactLink.href} />}
                 className="text-sm font-medium hover:underline"
               >
                 {contactLink.title}
-              </Link>
+              </SheetClose>
             </nav>
           </SheetContent>
         </Sheet>

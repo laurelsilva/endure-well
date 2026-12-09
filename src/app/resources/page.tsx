@@ -31,6 +31,7 @@ export default function ResourcesPage() {
               </CardHeader>
               <CardContent>
                 <Button
+                  nativeButton={false}
                   variant="outline"
                   render={<a href={resource.href} target="_blank" rel="noreferrer" />}
                 >

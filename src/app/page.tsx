@@ -53,7 +53,7 @@ export default function HomePage() {
           </p>
         </div>
         <div>
-          <Button render={<Link href="/meet-kelsey" />}>
+          <Button nativeButton={false} render={<Link href="/meet-kelsey" />}>
             Meet Dr. Kelsey A. Varzeas, PhD, LMHC, CMPC
           </Button>
         </div>
@@ -72,7 +72,7 @@ export default function HomePage() {
                   {service.description}
                 </CardDescription>
                 <div className="mt-auto">
-                  <Button variant="outline" render={<Link href={service.href} />}>
+                  <Button nativeButton={false} variant="outline" render={<Link href={service.href} />}>
                     Learn more
                   </Button>
                 </div>
@@ -83,7 +83,7 @@ export default function HomePage() {
       </section>
 
       <section>
-        <Button size="lg" render={<Link href="/contact" />}>
+        <Button nativeButton={false} size="lg" render={<Link href="/contact" />}>
           Schedule a discovery Call
         </Button>
       </section>

@@ -81,7 +81,7 @@ export default function ConsultingPage() {
       </section>
 
       <div>
-        <Button render={<Link href="/contact" />}>
+        <Button nativeButton={false} render={<Link href="/contact" />}>
           Schedule a Discovery Call
         </Button>
       </div>

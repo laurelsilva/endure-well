@@ -33,6 +33,7 @@ export default function ContactPage() {
         <div className="flex flex-wrap gap-3">
           {services.map((service) => (
             <Button
+              nativeButton={false}
               key={service.href}
               variant="outline"
               render={<Link href={service.href} />}

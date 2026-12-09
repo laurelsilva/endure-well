@@ -2,11 +2,15 @@
   "name": "endure-well",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "validate": "pnpm lint && pnpm build"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EndureWell
 
-## Getting Started
+A text-focused migration of [endure-well.com](https://www.endure-well.com), built with Next.js App Router and shadcn/ui. The site preserves the original page content, resource PDFs, contact information, and legacy route redirects.
 
-First, run the development server:
+Repository: [laurelsilva/endure-well](https://github.com/laurelsilva/endure-well).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
+## Stack
+
+| Package | Version |
+| --- | --- |
+| Next.js | 16.5.1 |
+| React and React DOM | 19.3.1 |
+| shadcn/ui CLI | 4.24.1 |
+| Base UI | 1.9.0 |
+| Tailwind CSS | 4.3.3 |
+| pnpm | 12.26.0 |
+
+The UI uses the shadcn/ui Base Nova neutral theme, Geist fonts, and Lucide icons. `pnpm-lock.yaml` records the complete dependency versions.
+
+## Run locally
+
+Use Node.js 22 and the pnpm version specified in `package.json`.
+
+```sh
+pnpm install --frozen-lockfile
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000). No environment variables are required.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Validate
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```sh
+pnpm validate
+```
 
-## Learn More
+This runs ESLint, TypeScript checking, and a production build.
 
-To learn more about Next.js, take a look at the following resources:
+## Content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Page content lives in `src/app/*/page.tsx`. Shared navigation and footer components live in `src/components`, and the navigation links live in `src/lib/nav.ts`. The original worksheets are in `public/s`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The site includes the home page, Our Approach, Meet Kelsey, Psychotherapy, Sport Psychology & Mental Performance Coaching, CMPC Mentorship, Consulting, both FAQ pages, Partners, Resources, Contact, Privacy Practices, and No Surprises Act.
 
-## Deploy on Vercel
+`next.config.ts` redirects `/home`, `/about`, `/services-1`, `/faqs`, and `/partners-resources` to their current pages.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy to Vercel
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Import this GitHub repository into Vercel with `main` as the production branch. `vercel.json` selects Next.js and uses Corepack to run the pinned pnpm version for installation and builds. The Node.js version is pinned in `package.json`.
+
+For a linked project, deploy from the repository root:
+
+```sh
+vercel --prod
+```
