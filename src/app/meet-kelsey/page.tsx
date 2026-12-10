@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { PageHeader, PageLayout } from "@/components/page-layout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 
 export const metadata: Metadata = {
   title: "Kelsey Varzeas, PhD, LMHC, CMPC",
@@ -49,12 +49,10 @@ const education = [
 
 export default function MeetKelseyPage() {
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-12 px-4 py-12 sm:px-6">
-      <section className="flex flex-col gap-6">
-        <h1 className="text-4xl font-semibold tracking-tight">
-          Kelsey A. Varzeas, PhD, LMHC, CMPC
-        </h1>
-        <div className="flex flex-col gap-4 leading-8">
+    <PageLayout>
+      <section className="page-intro">
+        <PageHeader label="Meet Kelsey" title="Kelsey A. Varzeas, PhD, LMHC, CMPC" />
+        <div className="prose-copy flex flex-col gap-5">
           <p>
             Dr. Kelsey A. Varzeas <em>(she/her/hers)</em> brings a blend of
             personal and professional experience to her work as a mental health
@@ -85,13 +83,9 @@ export default function MeetKelseyPage() {
         </div>
       </section>
 
-      <Separator />
-
-      <section className="flex flex-col gap-6">
-        <h2 className="text-3xl font-semibold tracking-tight">
-          Educational Background
-        </h2>
-        <div className="flex flex-col gap-4">
+      <section className="page-section">
+        <h2 className="section-title">Educational background</h2>
+        <div className="card-stack">
           {education.map((item) => (
             <Card key={item.year}>
               <CardHeader>
@@ -110,6 +104,6 @@ export default function MeetKelseyPage() {
           ))}
         </div>
       </section>
-    </div>
+    </PageLayout>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { PageHeader, PageLayout } from "@/components/page-layout";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -15,11 +16,9 @@ export const metadata: Metadata = {
 
 export default function SpmpcFaqsPage() {
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-12 px-4 py-12 sm:px-6">
-      <section className="flex flex-col gap-6">
-        <h1 className="text-4xl font-semibold tracking-tight">
-          Sport psychology &amp; mental performance coaching FAQs
-        </h1>
+    <PageLayout>
+      <section className="page-intro">
+        <PageHeader label="Frequently asked questions" title="Sport psychology & mental performance coaching FAQs" />
         <Accordion>
           <AccordionItem value="item-1">
             <AccordionTrigger>
@@ -34,7 +33,7 @@ export default function SpmpcFaqsPage() {
           </AccordionItem>
           <AccordionItem value="item-2">
             <AccordionTrigger>
-              Do work with athletes in person?
+              Do you work with athletes in person?
             </AccordionTrigger>
             <AccordionContent className="leading-7">
               EndureWell is based out of central Massachusetts. We provide 1:1
@@ -116,9 +115,9 @@ export default function SpmpcFaqsPage() {
       </section>
       <div>
         <Button nativeButton={false} render={<Link href="/contact" />}>
-          Ready to get started? Click here to schedule a discovery call!
+          Schedule a discovery call
         </Button>
       </div>
-    </div>
+    </PageLayout>
   );
 }

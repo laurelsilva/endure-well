@@ -21,7 +21,7 @@ import {
 export function SiteHeader() {
   return (
     <header className="border-b">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="site-container flex min-h-20 items-center justify-between gap-4">
         <Link href="/" className="text-lg font-semibold tracking-tight">
           EndureWell
         </Link>
@@ -73,8 +73,9 @@ export function SiteHeader() {
                     <SheetClose
                       key={link.href}
                       nativeButton={false}
+                      role="link"
                       render={<Link href={link.href} />}
-                      className="text-sm hover:underline"
+                      className="py-2 text-sm leading-6 hover:underline"
                     >
                       {link.title}
                     </SheetClose>
@@ -83,8 +84,9 @@ export function SiteHeader() {
               ))}
               <SheetClose
                 nativeButton={false}
+                role="link"
                 render={<Link href={contactLink.href} />}
-                className="text-sm font-medium hover:underline"
+                className="py-2 text-sm leading-6 font-medium hover:underline"
               >
                 {contactLink.title}
               </SheetClose>

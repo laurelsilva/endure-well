@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { PageHeader, PageLayout } from "@/components/page-layout";
+
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -32,15 +34,10 @@ const services = [
 
 export default function HomePage() {
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-16 px-4 py-12 sm:px-6">
-      <section className="flex flex-col gap-6">
-        <div className="flex flex-col gap-3">
-          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-            Helping create positive life change
-          </h1>
-          <p className="text-lg text-muted-foreground">Welcome!</p>
-        </div>
-        <div className="flex max-w-3xl flex-col gap-4 text-lg leading-8">
+    <PageLayout>
+      <section className="page-intro">
+        <PageHeader label="Welcome" title="Helping create positive life change" />
+        <div className="prose-copy flex flex-col gap-5 text-lg leading-8">
           <p>
             I am Dr. Kelsey A. Varzeas, and my hope is to empower you to
             navigate life’s challenges with confidence and self-compassion.
@@ -54,17 +51,17 @@ export default function HomePage() {
         </div>
         <div>
           <Button nativeButton={false} render={<Link href="/meet-kelsey" />}>
-            Meet Dr. Kelsey A. Varzeas, PhD, LMHC, CMPC
+            Meet Dr. Kelsey Varzeas
           </Button>
         </div>
       </section>
 
-      <section className="flex flex-col gap-6">
-        <h2 className="text-3xl font-semibold tracking-tight">How we help</h2>
-        <div className="grid gap-6 md:grid-cols-3">
+      <section className="page-section">
+        <h2 className="section-title">How we help</h2>
+        <div className="grid gap-6 lg:grid-cols-3">
           {services.map((service) => (
             <Card key={service.href} className="flex flex-col">
-              <CardHeader>
+              <CardHeader className="lg:min-h-20">
                 <CardTitle>{service.title}</CardTitle>
               </CardHeader>
               <CardContent className="flex flex-1 flex-col gap-4">
@@ -84,9 +81,9 @@ export default function HomePage() {
 
       <section>
         <Button nativeButton={false} size="lg" render={<Link href="/contact" />}>
-          Schedule a discovery Call
+          Schedule a discovery call
         </Button>
       </section>
-    </div>
+    </PageLayout>
   );
 }

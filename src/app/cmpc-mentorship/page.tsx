@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { PageHeader, PageLayout } from "@/components/page-layout";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 export const metadata: Metadata = {
@@ -27,10 +28,10 @@ const faqs = [
 
 export default function CmpcMentorshipPage() {
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-12 px-4 py-12 sm:px-6">
-      <section className="flex flex-col gap-4">
-        <h1 className="text-4xl font-semibold tracking-tight">CMPC Mentorship</h1>
-        <div className="flex flex-col gap-4 leading-8">
+    <PageLayout>
+      <section className="page-intro">
+        <PageHeader label="Professional development" title="CMPC mentorship" />
+        <div className="prose-copy flex flex-col gap-5">
           <p>
             Kelsey takes great pleasure mentoring and supporting CMPC hopefuls.
             The purpose of this working relationship is to enhance the
@@ -48,12 +49,12 @@ export default function CmpcMentorshipPage() {
         </div>
       </section>
 
-      <section className="flex flex-col gap-6">
-        <h2 className="text-3xl font-semibold tracking-tight">FAQs</h2>
+      <section className="page-section">
+        <h2 className="section-title">FAQs</h2>
         <Accordion>
           {faqs.map((faq, index) => (
             <AccordionItem key={index} value={`item-${index}`}>
-              <AccordionTrigger>{faq.question}</AccordionTrigger>
+              <AccordionTrigger headingLevel={3}>{faq.question}</AccordionTrigger>
               <AccordionContent className="leading-7">
                 {faq.question.startsWith("Is Kelsey") ? (
                   <>
@@ -77,6 +78,6 @@ export default function CmpcMentorshipPage() {
           ))}
         </Accordion>
       </section>
-    </div>
+    </PageLayout>
   );
 }

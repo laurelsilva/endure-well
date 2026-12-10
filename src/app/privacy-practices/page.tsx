@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { Separator } from "@/components/ui/separator";
+import { PageHeader, PageLayout } from "@/components/page-layout";
 
 export const metadata: Metadata = {
   title: "Privacy Practices",
@@ -8,11 +8,9 @@ export const metadata: Metadata = {
 
 export default function PrivacyPracticesPage() {
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-4 py-12 sm:px-6">
-      <section className="flex flex-col gap-4">
-        <h1 className="text-4xl font-semibold tracking-tight">
-          notice of privacy practices.
-        </h1>
+    <PageLayout>
+      <section className="page-intro">
+        <PageHeader label="Practice information" title="Notice of privacy practices" />
         <p className="font-medium leading-7">
           THIS NOTICE DESCRIBES HOW YOUR MEDICAL INFORMATION MAY BE USED AND
           DISCLOSED AND HOW YOU CAN GET ACCESS TO THIS INFORMATION. PLEASE
@@ -34,10 +32,8 @@ export default function PrivacyPracticesPage() {
         </div>
       </section>
 
-      <Separator />
-
-      <section className="flex flex-col gap-4">
-        <h2 className="text-2xl font-semibold tracking-tight">I. SUMMARY:</h2>
+      <section className="page-section prose-copy">
+        <h2 className="section-title">I. Summary</h2>
         <p className="leading-7">
           This is a summary of how we may use and disclose your protected health
           information and your rights and choices when it comes to your
@@ -52,7 +48,7 @@ export default function PrivacyPracticesPage() {
           individuals <strong>greater</strong> protection.
         </p>
 
-        <h3 className="text-xl font-semibold">Your Rights</h3>
+        <h3 className="subsection-title">Your rights</h3>
         <p className="font-medium">You have the right to:</p>
         <ul className="flex list-disc flex-col gap-2 pl-5 leading-7">
           <li>Get a copy of your paper or electronic protected health information.</li>
@@ -65,7 +61,7 @@ export default function PrivacyPracticesPage() {
           <li>File a complaint if you believe we have violated your privacy rights.</li>
         </ul>
 
-        <h3 className="text-xl font-semibold">Your Choices:</h3>
+        <h3 className="subsection-title">Your choices</h3>
         <p className="font-medium">
           You have some choices about how we use and share information as we:
         </p>
@@ -77,7 +73,7 @@ export default function PrivacyPracticesPage() {
           <li>Market our services</li>
         </ul>
 
-        <h3 className="text-xl font-semibold">Our uses and Disclosures:</h3>
+        <h3 className="subsection-title">Our uses and disclosures</h3>
         <p className="font-medium">
           We may use and disclose your information as we:
         </p>
@@ -97,8 +93,8 @@ export default function PrivacyPracticesPage() {
         </ul>
       </section>
 
-      <section className="flex flex-col gap-4">
-        <h2 className="text-2xl font-semibold tracking-tight">II. PURPOSE:</h2>
+      <section className="page-section prose-copy">
+        <h2 className="section-title">II. Purpose</h2>
         <p className="leading-7">
           I respect your privacy. I am also legally required to maintain the
           privacy of your protected health information (PHI) under the Health
@@ -120,7 +116,7 @@ export default function PrivacyPracticesPage() {
           <li>Your rights regarding your PHI.</li>
         </ul>
 
-        <h3 className="text-xl font-semibold">Contact:</h3>
+        <h3 className="subsection-title">Contact</h3>
         <p className="leading-7">
           If you have any questions about this Notice, please contact Dr. Kelsey
           A. Varzeas via phone ((508) 556-4278) or email ({""}
@@ -133,7 +129,7 @@ export default function PrivacyPracticesPage() {
           ).
         </p>
 
-        <h3 className="text-xl font-semibold">PHI Defined:</h3>
+        <h3 className="subsection-title">PHI defined</h3>
         <p className="leading-7">Your PHI is health information about you:</p>
         <ul className="flex list-disc flex-col gap-2 pl-5 leading-7">
           <li>Which someone may use to identify you; and</li>
@@ -148,7 +144,7 @@ export default function PrivacyPracticesPage() {
           <li>Prescriptions.</li>
         </ul>
 
-        <h3 className="text-xl font-semibold">Scope:</h3>
+        <h3 className="subsection-title">Scope</h3>
         <p className="leading-7">
           I create a record of the care and health services you receive, to
           provide your care, and to comply with certain legal requirements. This
@@ -157,14 +153,14 @@ export default function PrivacyPracticesPage() {
           describes and any changes once they take effect.
         </p>
 
-        <h3 className="text-xl font-semibold">Changes to this Notice:</h3>
+        <h3 className="subsection-title">Changes to this notice</h3>
         <p className="leading-7">
           I can change the terms of this Notice, and the changes will apply to
           all information I have about you. The new notice will be available on
           request, in our office, and on our website.
         </p>
 
-        <h3 className="text-xl font-semibold">Data Breach Notification</h3>
+        <h3 className="subsection-title">Data breach notification</h3>
         <p className="leading-7">
           I will promptly notify you if a data breach occurs that may have
           compromised the privacy or security of your PHI. I will notify you
@@ -178,10 +174,8 @@ export default function PrivacyPracticesPage() {
         </p>
       </section>
 
-      <section className="flex flex-col gap-4">
-        <h2 className="text-2xl font-semibold tracking-tight">
-          III. YOUR RIGHTS:
-        </h2>
+      <section className="page-section prose-copy">
+        <h2 className="section-title">III. Your rights</h2>
         <p className="leading-7">
           When it comes to your health information, you have certain rights.
           This section explains your rights and some of my responsibilities to
@@ -384,10 +378,8 @@ export default function PrivacyPracticesPage() {
         </ol>
       </section>
 
-      <section className="flex flex-col gap-4">
-        <h2 className="text-2xl font-semibold tracking-tight">
-          IV. YOUR CHOICES:
-        </h2>
+      <section className="page-section prose-copy">
+        <h2 className="section-title">IV. Your choices</h2>
         <p className="leading-7">
           For certain health information, you can tell me your choices about
           what I share. If you have a clear preference for how I share your
@@ -411,10 +403,8 @@ export default function PrivacyPracticesPage() {
         </ul>
       </section>
 
-      <section className="flex flex-col gap-4">
-        <h2 className="text-2xl font-semibold tracking-tight">
-          V. USES AND DISCLOSURES:
-        </h2>
+      <section className="page-section prose-copy">
+        <h2 className="section-title">V. Uses and disclosures</h2>
         <p className="leading-7">
           The law permits or requires me to use or disclose your PHI for various
           reasons, which I explain in this Notice. I have included some
@@ -452,9 +442,9 @@ export default function PrivacyPracticesPage() {
           <li>Other uses and disclosures not described in this Notice.</li>
         </ul>
 
-        <h3 className="text-xl font-semibold">
-          Uses and Disclosures for Treatment, Payment, or Health Care
-          Operations
+        <h3 className="subsection-title">
+          Uses and disclosures for treatment, payment, or health care
+          operations
         </h3>
         <p className="leading-7">
           <strong>Treatment:</strong> I may use or disclose your PHI and share
@@ -479,10 +469,8 @@ export default function PrivacyPracticesPage() {
         </p>
       </section>
 
-      <section className="flex flex-col gap-4">
-        <h2 className="text-2xl font-semibold tracking-tight">
-          VI. OTHER USES AND DISCLOSURES:
-        </h2>
+      <section className="page-section prose-copy">
+        <h2 className="section-title">VI. Other uses and disclosures</h2>
         <p className="leading-7">
           Under HIPAA and Massachusetts state law, the following are
           circumstances in which I <strong>may</strong> legally waive
@@ -533,6 +521,6 @@ export default function PrivacyPracticesPage() {
           </li>
         </ul>
       </section>
-    </div>
+    </PageLayout>
   );
 }

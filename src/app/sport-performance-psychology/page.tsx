@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { PageHeader, PageLayout } from "@/components/page-layout";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 
 export const metadata: Metadata = {
   title: "Sport Psychology & Mental Performance Coaching",
@@ -37,22 +37,23 @@ const focusAreas = [
 ];
 
 const services = [
-  "Individual Coaching",
-  "Group Coaching",
+  "Individual coaching",
+  "Group coaching",
   "Workshops",
   "CMPC Mentorship",
   "Coaches",
-  "Race Support / Crew",
+  "Race support / crew",
 ];
 
 export default function SportPerformancePsychologyPage() {
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-12 px-4 py-12 sm:px-6">
-      <section className="flex flex-col gap-4">
-        <h1 className="text-4xl font-semibold tracking-tight">
-          Train your Brain - Elevate your Performance
-        </h1>
-        <div className="flex flex-col gap-4 leading-8">
+    <PageLayout>
+      <section className="page-intro">
+        <PageHeader
+          label="Sport psychology"
+          title="Train your brain. Elevate your performance."
+        />
+        <div className="prose-copy flex flex-col gap-5">
           <p>
             Sport psychology and mental performance coaching is an effective,
             nonclinical alternative to traditional therapy focused on personal
@@ -75,14 +76,12 @@ export default function SportPerformancePsychologyPage() {
         </div>
         <div>
           <Button nativeButton={false} render={<Link href="/contact" />}>
-            Schedule a Discovery Call
+            Schedule a discovery call
           </Button>
         </div>
       </section>
 
-      <Separator />
-
-      <section className="flex flex-col gap-4 leading-8">
+      <section className="page-section prose-copy">
         <p>
           Dr. Varzeas has extensive training in the application of psychological
           skills training to athletes and performers. Utilizing psychological
@@ -102,10 +101,8 @@ export default function SportPerformancePsychologyPage() {
         </p>
       </section>
 
-      <section className="flex flex-col gap-6">
-        <h2 className="text-3xl font-semibold tracking-tight">
-          Areas of Potential Focus
-        </h2>
+      <section className="page-section">
+        <h2 className="section-title">Areas of potential focus</h2>
         <div className="grid gap-6 sm:grid-cols-3">
           {focusAreas.map((column, index) => (
             <ul
@@ -120,10 +117,8 @@ export default function SportPerformancePsychologyPage() {
         </div>
       </section>
 
-      <section className="flex flex-col gap-6">
-        <h2 className="text-3xl font-semibold tracking-tight">
-          Sport Psychology &amp; Mental Performance Services
-        </h2>
+      <section className="page-section">
+        <h2 className="section-title">Sport psychology &amp; mental performance services</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => (
             <Card key={service}>
@@ -134,6 +129,6 @@ export default function SportPerformancePsychologyPage() {
           ))}
         </div>
       </section>
-    </div>
+    </PageLayout>
   );
 }

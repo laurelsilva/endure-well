@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { PageHeader, PageLayout } from "@/components/page-layout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -9,25 +10,25 @@ export const metadata: Metadata = {
 
 const resources = [
   {
-    title: "Eating Disorders and Sport Culture",
+    title: "Eating disorders and sport culture",
     href: "/s/MAHPERD1.pdf",
   },
   {
-    title: "Athletes and Eating Disorders",
+    title: "Athletes and eating disorders",
     href: "/s/MAHPERD2.pdf",
   },
 ];
 
 export default function ResourcesPage() {
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-12 px-4 py-12 sm:px-6">
-      <section className="flex flex-col gap-6">
-        <h1 className="text-4xl font-semibold tracking-tight">Learn More.</h1>
-        <div className="flex flex-col gap-4">
+    <PageLayout>
+      <section className="page-intro">
+        <PageHeader label="Resources" title="Learn more" />
+        <div className="card-grid">
           {resources.map((resource) => (
             <Card key={resource.href}>
               <CardHeader>
-                <CardTitle>{resource.title}</CardTitle>
+                <CardTitle as="h2">{resource.title}</CardTitle>
               </CardHeader>
               <CardContent>
                 <Button
@@ -35,13 +36,13 @@ export default function ResourcesPage() {
                   variant="outline"
                   render={<a href={resource.href} target="_blank" rel="noreferrer" />}
                 >
-                  Worksheet
+                  View worksheet
                 </Button>
               </CardContent>
             </Card>
           ))}
         </div>
       </section>
-    </div>
+    </PageLayout>
   );
 }

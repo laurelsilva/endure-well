@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { PageHeader, PageLayout } from "@/components/page-layout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const metadata: Metadata = {
@@ -19,12 +20,12 @@ const values = [
       "Kelsey works with clients to enable them to develop self-efficacy and make informed choices about their health and well-being.",
   },
   {
-    title: "Diversity & Inclusion",
+    title: "Diversity & inclusion",
     description:
       "Kelsey recognizes the clients she works with come to EndureWell with experiences that have shaped who they are today. She honors and celebrates these experiences and identities, appreciating the impact of diversity. It is her hope to provide a space where clients will be encouraged to live by their individual values and authentic sense-of-self.",
   },
   {
-    title: "Celebration of Progress",
+    title: "Celebration of progress",
     description:
       "Rather than focus solely on outcomes, Kelsey works with clients to help them celebrate progress. In doing so, she identifies and reinforces positive behaviors, builds confidence, and increases motivation.",
   },
@@ -37,14 +38,14 @@ const values = [
 
 export default function OurApproachPage() {
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-12 px-4 py-12 sm:px-6">
-      <section className="flex flex-col gap-6">
-        <h1 className="text-4xl font-semibold tracking-tight">Our Guiding Values</h1>
-        <div className="flex flex-col gap-4">
+    <PageLayout>
+      <section className="page-intro">
+        <PageHeader label="Our approach" title="Our guiding values" />
+        <div className="card-stack">
           {values.map((value) => (
             <Card key={value.title}>
               <CardHeader>
-                <CardTitle>{value.title}</CardTitle>
+                <CardTitle as="h2">{value.title}</CardTitle>
               </CardHeader>
               <CardContent className="leading-7 text-muted-foreground">
                 {value.description}
@@ -54,9 +55,9 @@ export default function OurApproachPage() {
         </div>
       </section>
 
-      <section className="flex flex-col gap-4">
-        <h2 className="text-3xl font-semibold tracking-tight">DEI Statement</h2>
-        <p className="leading-8">
+      <section className="page-section">
+        <h2 className="section-title">DEI statement</h2>
+        <p className="prose-copy">
           EndureWell is committed to creating a space that fosters diversity,
           equity, and inclusion in our practice and beyond. Those with
           marginalized identities are at greater risk for mental illnesses and
@@ -77,6 +78,6 @@ export default function OurApproachPage() {
           with any questions or concerns.
         </p>
       </section>
-    </div>
+    </PageLayout>
   );
 }

@@ -15,7 +15,7 @@ Repository: [laurelsilva/endure-well](https://github.com/laurelsilva/endure-well
 | Tailwind CSS | 4.3.3 |
 | pnpm | 12.26.0 |
 
-The UI uses the shadcn/ui Base Nova neutral theme, Geist fonts, and Lucide icons. `pnpm-lock.yaml` records the complete dependency versions.
+The UI uses the shadcn/ui Base Nova neutral theme, Lora headings, Geist body text, and Lucide icons. `pnpm-lock.yaml` records the complete dependency versions.
 
 ## Run locally
 
@@ -39,6 +39,8 @@ This runs ESLint, TypeScript checking, and a production build.
 ## Content
 
 Page content lives in `src/app/*/page.tsx`. Shared navigation and footer components live in `src/components`, and the navigation links live in `src/lib/nav.ts`. The original worksheets are in `public/s`.
+
+Every page uses `PageLayout` and `PageHeader` from `src/components/page-layout.tsx`. The header, pages, and footer share a 72rem container with responsive gutters. Width, section spacing, and heading styles are defined in `src/app/globals.css`; use these shared styles when adding pages. Card titles accept `as="h2"` for top-level topics and default to `h3` within a section. FAQ questions use `h2`, or `headingLevel={3}` beneath a section heading.
 
 The site includes the home page, Our Approach, Meet Kelsey, Psychotherapy, Sport Psychology & Mental Performance Coaching, CMPC Mentorship, Consulting, both FAQ pages, Partners, Resources, Contact, Privacy Practices, and No Surprises Act.
 
